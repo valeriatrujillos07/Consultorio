@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="Personal" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="25" bottomMargin="25">
+    <queryString language="SQL"><![CDATA[SELECT s.staff_id, s.staff_first_name || ' ' || s.staff_last_name AS nombre,
+       r.role_description AS puesto,
+       (SELECT COUNT(*) FROM appointments a WHERE a.staff_id = s.staff_id AND a.appointment_status_code = 'COMP') AS citas_atendidas,
+       (SELECT COUNT(*) FROM staff_patient_associations spa WHERE spa.staff_id = s.staff_id) AS asignaciones
+       FROM staff s JOIN roles r ON r.role_code = s.role_code ORDER BY nombre]]></queryString>
+    <field name="staff_id" class="java.lang.Integer"/>
+    <field name="nombre" class="java.lang.String"/>
+    <field name="puesto" class="java.lang.String"/>
+    <field name="citas_atendidas" class="java.lang.Long"/>
+    <field name="asignaciones" class="java.lang.Long"/>
+    <title>
+        <band height="55">
+            <staticText>
+                <reportElement x="0" y="5" width="555" height="30"/>
+                <textElement textAlignment="Center"><font size="18" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[INFORME DE ACTIVIDAD DEL PERSONAL]]></text>
+            </staticText>
+            <textField pattern="dd/MM/yyyy">
+                <reportElement x="0" y="35" width="555" height="15"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="24">
+                <staticText>
+                    <reportElement x="20" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
+                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <text><![CDATA[STAFF ID]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement x="130" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
+                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <text><![CDATA[NOMBRE]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement x="240" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
+                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <text><![CDATA[PUESTO]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement x="350" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
+                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <text><![CDATA[CITAS ATENDIDAS]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement x="460" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
+                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <text><![CDATA[ASIGNACIONES]]></text>
+                </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="25">
+                <textField isStretchWithOverflow="true">
+                    <reportElement x="20" y="0" width="110" height="24"/>
+                    <textElement><font size="8"/></textElement>
+                    <textFieldExpression><![CDATA[$F{staff_id} == null ? "" : String.valueOf($F{staff_id})]]></textFieldExpression>
+                </textField>
+                <textField isStretchWithOverflow="true">
+                    <reportElement x="130" y="0" width="110" height="24"/>
+                    <textElement><font size="8"/></textElement>
+                    <textFieldExpression><![CDATA[$F{nombre} == null ? "" : String.valueOf($F{nombre})]]></textFieldExpression>
+                </textField>
+                <textField isStretchWithOverflow="true">
+                    <reportElement x="240" y="0" width="110" height="24"/>
+                    <textElement><font size="8"/></textElement>
+                    <textFieldExpression><![CDATA[$F{puesto} == null ? "" : String.valueOf($F{puesto})]]></textFieldExpression>
+                </textField>
+                <textField isStretchWithOverflow="true">
+                    <reportElement x="350" y="0" width="110" height="24"/>
+                    <textElement><font size="8"/></textElement>
+                    <textFieldExpression><![CDATA[$F{citas_atendidas} == null ? "" : String.valueOf($F{citas_atendidas})]]></textFieldExpression>
+                </textField>
+                <textField isStretchWithOverflow="true">
+                    <reportElement x="460" y="0" width="110" height="24"/>
+                    <textElement><font size="8"/></textElement>
+                    <textFieldExpression><![CDATA[$F{asignaciones} == null ? "" : String.valueOf($F{asignaciones})]]></textFieldExpression>
+                </textField>
+            <line><reportElement x="0" y="24" width="555" height="1"/></line>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="450" y="0" width="100" height="15"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>
