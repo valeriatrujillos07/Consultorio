@@ -1,0 +1,28 @@
+
+# IntelliJ IDEA
+.idea/
+*.iml
+shelf/
+workspace.xml
+httpRequests/
+queries/
+dataSources/
+dataSources.local.xml
+
+# Maven
+target/
+
+# Java
+*.class
+
+# Archivos temporales y logs
+*.log
+out/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de configuración sensibles
+.env
+.env.*
