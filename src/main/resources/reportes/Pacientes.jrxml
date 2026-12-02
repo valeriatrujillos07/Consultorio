@@ -28,27 +28,27 @@
         <band height="24">
                 <staticText>
                     <reportElement x="20" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
-                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <textElement><font size="9" isBold="true" /></textElement>
                     <text><![CDATA[PATIENT ID]]></text>
                 </staticText>
                 <staticText>
                     <reportElement x="130" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
-                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <textElement><font size="9" isBold="true" /></textElement>
                     <text><![CDATA[PATIENT NAME]]></text>
                 </staticText>
                 <staticText>
                     <reportElement x="240" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
-                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <textElement><font size="9" isBold="true" /></textElement>
                     <text><![CDATA[NHS NUMBER]]></text>
                 </staticText>
                 <staticText>
                     <reportElement x="350" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
-                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <textElement><font size="9" isBold="true" /></textElement>
                     <text><![CDATA[DATE OF BIRTH]]></text>
                 </staticText>
                 <staticText>
                     <reportElement x="460" y="0" width="110" height="22" mode="Opaque" backcolor="#800040"/>
-                    <textElement><font size="9" isBold="true" isWhite="true"/></textElement>
+                    <textElement><font size="9" isBold="true" /></textElement>
                     <text><![CDATA[GENDER]]></text>
                 </staticText>
         </band>
