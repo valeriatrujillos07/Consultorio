@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    // Cambia estos datos por los de tu PostgreSQL.
+
     private static final String URL = "jdbc:postgresql://localhost:5432/consultorio";
     private static final String USUARIO = "postgres";
     private static final String CONTRASENA = "valeria";
